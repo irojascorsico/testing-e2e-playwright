@@ -52,11 +52,8 @@ export REQRES_API_KEY="tu-clave"          # Linux/macOS
 pytest tests/api_reqres
 ```
 
-Estas pruebas no forman parte del *workflow* de GitHub Actions: dependen de un servicio externo.
 
-### Postman (referencia para docentes)
 
-Los estudiantes arman la colección desde cero siguiendo la sección D.3.8 de la unidad. La carpeta `postman/` contiene la versión terminada, para comparar: en Postman, **Use resources or import → Import**, elegir los dos archivos `.json` y activar el entorno **reqres**.
 
 ## Usuarios de prueba
 
