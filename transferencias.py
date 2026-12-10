@@ -1,4 +1,4 @@
-"""Clasificación de transferencias (misma regla que la actividad integradora de la Unidad 7)."""
+"""Clasificación de transferencias."""
 
 LIMITE_SIN_VALIDACION = 100_000
 
