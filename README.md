@@ -1,4 +1,4 @@
-# Home Banking de práctica · Unidad 8
+# Home Banking de práctica
 
 Aplicación didáctica (no productiva) para practicar **pruebas de API**, **pruebas E2E con Playwright** y su ejecución en **integración continua con GitHub Actions**. Los usuarios, las claves y los montos son ficticios.
 
