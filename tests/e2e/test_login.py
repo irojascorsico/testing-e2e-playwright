@@ -9,7 +9,7 @@ from pages.login_page import LoginPage
 @pytest.mark.e2e
 def test_ingreso_correcto_muestra_la_cuenta(page, base_url):
     LoginPage(page, base_url).abrir().ingresar("ana", "Clave123")
-    expect(CuentaPage(page, base_url).saludo).to_have_text("Hola, Ivana")
+    expect(CuentaPage(page, base_url).saludo).to_have_text("Hola, ana")
 
 
 @pytest.mark.e2e
