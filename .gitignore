@@ -8,6 +8,9 @@ __pycache__/
 .coverage
 htmlcov/
 
+# Cachés Github
+.github/workflows
+
 # Resultados de Playwright
 test-results/
 playwright-report/
