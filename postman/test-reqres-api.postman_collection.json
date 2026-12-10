@@ -1,0 +1,250 @@
+{
+  "info": {
+    "_postman_id": "8ecf14fa-de0f-4147-877e-2e307f095dad",
+    "name": "test-reqres-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "18106801",
+    "_collection_link": "https://go.postman.co/collection/18106801-8ecf14fa-de0f-4147-877e-2e307f095dad?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "get-user-2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El estado es 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"El cuerpo cumple el contrato\", function () {",
+              "    const cuerpo = pm.response.json();",
+              "",
+              "",
+              "    pm.expect(cuerpo).to.have.property(\"data\");",
+              "    pm.expect(cuerpo.data.id).to.eql(2);",
+              "    pm.expect(cuerpo.data).to.have.property(\"email\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Responde en menos de 2 segundos (referencia)\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get-user-23",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El estado es 404 Not Found\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/23",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "23"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create-user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El estado es 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test(\"Devuelve lo enviado, con id y fecha de creación\", function () {",
+              "    const usuario = pm.response.json();",
+              "    pm.expect(usuario.name).to.eql(\"Ana\");",
+              "    pm.expect(usuario).to.have.property(\"id\");",
+              "    pm.expect(usuario).to.have.property(\"createdAt\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Ana\", \"job\": \"tester\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete-user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"El estado es 204 No Content\", function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sin clave, el estado es 400 Bad Request\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"eve.holt@reqres.in\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar usuario por id (datos del JSON)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado =",
+              "    Number(pm.iterationData.get(\"estado_esperado\"));",
+              "",
+              "",
+              "const usuario =",
+              "    pm.iterationData.get(\"id_usuario\");",
+              "",
+              "",
+              "pm.test(",
+              "    \"Usuario \" +",
+              "    usuario +",
+              "    \": el estado es \" +",
+              "    esperado,",
+              "    function () {",
+              "        pm.response.to.have.status(esperado);",
+              "    }",
+              ");",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/{{id_usuario}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{id_usuario}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Entorno virtual
+.venv/
+
+# Cachés y archivos generados por Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Resultados de Playwright
+test-results/
+playwright-report/
+
+# Archivos locales
+.env
+.env.*

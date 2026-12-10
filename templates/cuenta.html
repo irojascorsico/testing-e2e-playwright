@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Banking - Mi cuenta</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<body>
+  <main>
+    <h1 id="saludo">Hola, {{ usuario }}</h1>
+    <form method="post" action="/transferir">
+      <label for="monto">Monto a transferir</label>
+      <input id="monto" name="monto" type="text">
+      <button id="btn-transferir" type="submit">Transferir</button>
+    </form>
+    {% if resultado %}<p id="resultado" data-testid="resultado">{{ resultado }}</p>{% endif %}
+    <a id="salir" href="/salir">Salir</a>
+  </main>
+</body>
+</html>

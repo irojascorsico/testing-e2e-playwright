@@ -1,0 +1,55 @@
+name: Pruebas automatizadas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api:
+    name: Pruebas de API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Ejecutar pruebas de API con cobertura de ramas
+        run: pytest tests/api --cov=app --cov=transferencias --cov-branch --cov-report=term-missing --junitxml=reportes/api.xml
+      - name: Publicar reporte JUnit
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reporte-api
+          path: reportes/
+
+  e2e:
+    name: Pruebas de interfaz (Playwright)
+    needs: api            # si fallan las pruebas de API, no se gasta tiempo en el navegador
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Instalar el navegador de Playwright y sus dependencias del sistema
+        run: python -m playwright install --with-deps chromium
+      - name: Ejecutar pruebas E2E (sin ventana por defecto)
+        run: pytest tests/e2e --junitxml=reportes/e2e.xml
+      - name: Publicar capturas y trazas de las pruebas que fallaron
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: trazas-e2e
+          path: test-results/

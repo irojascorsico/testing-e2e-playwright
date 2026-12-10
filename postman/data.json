@@ -1,0 +1,14 @@
+[
+  {
+    "id_usuario": 2,
+    "estado_esperado": 200
+  },
+  {
+    "id_usuario": 7,
+    "estado_esperado": 200
+  },
+  {
+    "id_usuario": 23,
+    "estado_esperado": 404
+  }
+]

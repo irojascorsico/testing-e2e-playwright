@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Banking - Ingreso</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Home Banking</h1>
+    <form method="post" action="/login">
+      <label for="usuario">Usuario</label>
+      <input id="usuario" name="usuario" type="text" autocomplete="off">
+      <label for="clave">Clave</label>
+      <input id="clave" name="clave" type="password">
+      <button id="btn-ingresar" type="submit">Ingresar</button>
+    </form>
+    {% if error %}<p id="mensaje-error" role="alert">{{ error }}</p>{% endif %}
+  </main>
+</body>
+</html>
